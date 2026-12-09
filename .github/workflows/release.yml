@@ -33,7 +33,11 @@ jobs:
           echo "VER=$(node -p "require('./package.json').version")" >> $GITHUB_ENV
       - run: npx vite build && npx cap add android && npx cap sync android
       - name: Android launcher icon
-        run: npx @capacitor/assets generate --android --iconBackgroundColor '#0b5cff' --iconBackgroundColorDark '#0b5cff'
+        run: |
+          which convert || sudo apt-get install -y imagemagick
+          convert -size 1024x1024 xc:'#0b5cff' assets/icon-background.png
+          convert assets/icon-only.png -resize 66% -background none -gravity center -extent 1024x1024 assets/icon-foreground.png
+          npx @capacitor/assets generate --android
       - name: Set Android version
         run: sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"${VER}\"/" android/app/build.gradle
       - name: Build + sign APK
