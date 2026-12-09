@@ -1,0 +1,39 @@
+{
+  "name": "ganesh-office",
+  "version": "1.0.0",
+  "description": "Ganesh Office - Word, Excel, PowerPoint, Notepad, Design. Created by Ganesh Raykar.",
+  "author": "Ganesh Raykar",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "exe": "vite build && electron-builder --win",
+    "apk-sync": "vite build && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.0",
+    "@capacitor/browser": "^6.0.0",
+    "@capacitor/core": "^6.1.0",
+    "@capacitor/filesystem": "^6.0.0",
+    "@capacitor/share": "^6.0.0",
+    "electron-updater": "^6.3.0",
+    "html-docx-js-typescript": "^0.1.5",
+    "jszip": "^3.10.1",
+    "mammoth": "^1.8.0",
+    "pptxgenjs": "^3.12.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.0",
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3",
+    "vite": "^5.4.0"
+  },
+  "build": {
+    "appId": "com.ganesh.office",
+    "productName": "Ganesh Office",
+    "files": ["dist/**", "electron/**"], "directories": {"buildResources": "build"},
+    "win": { "target": "nsis" },
+    "publish": { "provider": "github", "releaseType": "release" }
+  }
+}
