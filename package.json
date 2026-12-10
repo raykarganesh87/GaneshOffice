@@ -16,8 +16,8 @@
     "@capacitor/core": "^6.1.0",
     "@capacitor/filesystem": "^6.0.0",
     "@capacitor/share": "^6.0.0",
+    "@turbodocx/html-to-docx": "^1.24.0",
     "electron-updater": "^6.3.0",
-    "html-docx-js-typescript": "^0.1.5",
     "jszip": "^3.10.1",
     "mammoth": "^1.8.0",
     "pptxgenjs": "^3.12.0",
@@ -32,8 +32,19 @@
   "build": {
     "appId": "com.ganesh.office",
     "productName": "Ganesh Office",
-    "files": ["dist/**", "electron/**"], "directories": {"buildResources": "build"},
-    "win": { "target": "nsis" },
-    "publish": { "provider": "github", "releaseType": "release" }
+    "files": [
+      "dist/**",
+      "electron/**"
+    ],
+    "directories": {
+      "buildResources": "build"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "publish": {
+      "provider": "github",
+      "releaseType": "release"
+    }
   }
 }
