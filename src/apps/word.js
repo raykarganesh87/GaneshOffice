@@ -1,6 +1,6 @@
 import { download, pickFile } from '../main.js';
 import mammoth from 'mammoth/mammoth.browser';
-import { asBlob } from 'html-docx-js-typescript';
+import HTMLtoDOCX from '@turbodocx/html-to-docx';
 const cmds = [['B','bold'],['I','italic'],['U','underline'],['S','strikeThrough'],['•','insertUnorderedList'],['1.','insertOrderedList'],['⇤','justifyLeft'],['↔','justifyCenter'],['⇥','justifyRight'],['→','indent'],['←','outdent'],['↶','undo'],['↷','redo']];
 export function mount(el) {
   el.innerHTML = `<div class="toolbar">${cmds.map(([l,c]) => `<button data-c="${c}">${l}</button>`).join('')}
@@ -30,6 +30,6 @@ export function mount(el) {
     else page.innerHTML = f.name.endsWith('.txt') ? '<p>' + (await f.text()).replace(/\n/g, '<br>') + '</p>' : await f.text();
     page.oninput();
   });
-  $('#s').onclick = async () => download('document.docx', await asBlob(`<!DOCTYPE html><html><body>${page.innerHTML}</body></html>`));
+  $('#s').onclick = async () => download('document.docx', await HTMLtoDOCX(`<!DOCTYPE html><html><body>${page.innerHTML}</body></html>`, null, { table: { row: { cantSplit: true } }, footer: false, pageNumber: false }));
   $('#p').onclick = () => window.print();
 }

@@ -1,5 +1,5 @@
 import { download, pickFile } from '../main.js';
-import PptxGenJS from 'pptxgenjs/dist/pptxgen.bundle.js';
+import PptxGenJS from 'pptxgenjs';
 import JSZip from 'jszip';
 export function mount(el) {
   let slides = JSON.parse(localStorage.getItem('go.ppt') || '[{"t":"Title","b":"Click to edit"}]'), cur = 0;

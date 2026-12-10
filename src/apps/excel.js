@@ -22,14 +22,17 @@ export function mount(el) {
       return Function('"use strict";return(' + f + ')')();
     } catch { return '#ERR'; }
   }
-  function render() {
+  function build() {
     tb.innerHTML = '<tr><th></th>' + [...Array(C)].map((_, c) => `<th>${col(c)}</th>`).join('') + '</tr>' +
-      [...Array(R)].map((_, r) => `<tr><td>${r + 1}</td>` + [...Array(C)].map((_, c) => `<td contenteditable data-k="${col(c)}${r + 1}">${val(col(c) + (r + 1))}</td>`).join('') + '</tr>').join('');
+      [...Array(R)].map((_, r) => `<tr><td>${r + 1}</td>` + [...Array(C)].map((_, c) => `<td contenteditable data-k="${col(c)}${r + 1}"></td>`).join('') + '</tr>').join('');
     tb.querySelectorAll('td[data-k]').forEach(td => {
-      td.onfocus = () => td.textContent = get(td.dataset.k);
+      td.onfocus = () => { td.textContent = get(td.dataset.k); };
       td.onblur = () => { data[td.dataset.k] = td.textContent; localStorage.setItem('go.excel', JSON.stringify(data)); render(); };
     });
   }
+  // Refresh shown values without rebuilding the table, so the cell you tap next keeps focus.
+  function render() { tb.querySelectorAll('td[data-k]').forEach(td => { if (td !== document.activeElement) td.textContent = val(td.dataset.k); }); }
+  build();
   render();
   const persist = () => { localStorage.setItem('go.excel', JSON.stringify(data)); render(); };
   el.querySelector('#s').onclick = () => {
